@@ -1,0 +1,132 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Akku-Butler",
+        "description": "Überwacht die Batterie-Entitäten mit dem Label unten und sagt voraus, wann jede Batterie leer ist. Die Batterietypen werden aus dem Gerätemodell vorgeschlagen; prüfen Sie sie danach in den Optionen.",
+        "data": {
+          "label": "Label der Batterie-Entitäten",
+          "notify": "Benachrichtigungsaktion für die wöchentliche Nachricht",
+          "weekday": "Wochentag",
+          "time": "Uhrzeit",
+          "horizon_days": "Einkaufsliste schaut voraus"
+        },
+        "data_description": {
+          "label": "An der Entität oder an ihrem Gerät. Standard ist das Akku-Label von Home Assistant.",
+          "notify": "Zum Beispiel notify.mobile_app_mein_handy. Leer: keine Push-Nachricht, nur die To-do-Liste.",
+          "horizon_days": "Batterien, die innerhalb so vieler Tage leer werden, kommen auf die Liste."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "settings": "Einstellungen",
+          "device": "Batterie eines Geräts"
+        }
+      },
+      "settings": {
+        "title": "Einstellungen",
+        "data": {
+          "label": "Label der Batterie-Entitäten",
+          "notify": "Benachrichtigungsaktion für die wöchentliche Nachricht",
+          "weekday": "Wochentag",
+          "time": "Uhrzeit",
+          "horizon_days": "Einkaufsliste schaut voraus"
+        },
+        "data_description": {
+          "notify": "Zum Beispiel notify.mobile_app_mein_handy. Leer: keine Push-Nachricht, nur die To-do-Liste.",
+          "horizon_days": "Batterien, die innerhalb so vieler Tage leer werden, kommen auf die Liste."
+        }
+      },
+      "device": {
+        "title": "Batterie eines Geräts",
+        "description": "Geräte mit ✓ sind hier eingestellt, die anderen nutzen den Vorschlag.",
+        "data": {
+          "device": "Gerät"
+        }
+      },
+      "battery": {
+        "title": "{device}",
+        "data": {
+          "type": "Batterietyp",
+          "count": "Anzahl Batterien"
+        },
+        "data_description": {
+          "type": "„Akku“ lässt das Gerät weg: Es wird geladen, nicht gewechselt."
+        }
+      }
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "0": "Montag",
+        "1": "Dienstag",
+        "2": "Mittwoch",
+        "3": "Donnerstag",
+        "4": "Freitag",
+        "5": "Samstag",
+        "6": "Sonntag"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "empty_at": {
+        "name": "Batterie leer am"
+      },
+      "next": {
+        "name": "Nächste leere Batterie"
+      },
+      "shopping": {
+        "name": "Batterien kaufen"
+      },
+      "without_forecast": {
+        "name": "Ohne Prognose"
+      }
+    },
+    "todo": {
+      "shopping": {
+        "name": "Batterien"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Der Akku-Butler ist nicht eingerichtet."
+    },
+    "not_tracked": {
+      "message": "Dieses Gerät hat keine überwachte Batterie-Entität."
+    }
+  },
+  "services": {
+    "battery_replaced": {
+      "name": "Batterie gewechselt",
+      "description": "Hält einen Batteriewechsel fest. Bei Geräten mit Ladestand findet der Butler Wechsel auch in der Statistik; nötig ist das für Geräte, die nur „Batterie schwach“ melden, oder für das genaue Datum.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Das Gerät, dessen Batterie gewechselt wurde."
+        },
+        "entity_id": {
+          "name": "Batterie-Entität",
+          "description": "Statt des Geräts: die Batterie-Entität (für Entitäten ohne Gerät)."
+        },
+        "when": {
+          "name": "Wann",
+          "description": "Zeitpunkt des Wechsels. Leer: jetzt."
+        }
+      }
+    },
+    "send_shopping_list": {
+      "name": "Einkaufsliste senden",
+      "description": "Aktualisiert die To-do-Liste und schickt die Push-Nachricht sofort, wie zum wöchentlichen Termin."
+    }
+  }
+}

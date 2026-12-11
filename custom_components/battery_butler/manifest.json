@@ -1,0 +1,15 @@
+{
+  "domain": "battery_butler",
+  "name": "Battery butler",
+  "after_dependencies": ["recorder", "notify"],
+  "codeowners": ["@taschauer1"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/taschauer1/ha-battery-butler",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/taschauer1/ha-battery-butler/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}

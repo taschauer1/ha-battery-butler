@@ -1,0 +1,132 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Battery butler",
+        "description": "Tracks the battery entities with the label below and forecasts when each battery runs out. Battery types are suggested from the device model; check them later in the options.",
+        "data": {
+          "label": "Label of the battery entities",
+          "notify": "Notify action for the weekly message",
+          "weekday": "Weekday",
+          "time": "Time",
+          "horizon_days": "Shopping list looks ahead"
+        },
+        "data_description": {
+          "label": "On the entity or on its device. Home Assistant's own battery label is used by default.",
+          "notify": "For example notify.mobile_app_my_phone. Empty: no push message, only the to-do list.",
+          "horizon_days": "Batteries that run out within this many days are on the list."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "settings": "Settings",
+          "device": "Battery of a device"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "data": {
+          "label": "Label of the battery entities",
+          "notify": "Notify action for the weekly message",
+          "weekday": "Weekday",
+          "time": "Time",
+          "horizon_days": "Shopping list looks ahead"
+        },
+        "data_description": {
+          "notify": "For example notify.mobile_app_my_phone. Empty: no push message, only the to-do list.",
+          "horizon_days": "Batteries that run out within this many days are on the list."
+        }
+      },
+      "device": {
+        "title": "Battery of a device",
+        "description": "Devices with a ✓ are set here; the others use the suggestion.",
+        "data": {
+          "device": "Device"
+        }
+      },
+      "battery": {
+        "title": "{device}",
+        "data": {
+          "type": "Battery type",
+          "count": "Number of batteries"
+        },
+        "data_description": {
+          "type": "\"Rechargeable\" leaves the device out: it is charged, not changed."
+        }
+      }
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "0": "Monday",
+        "1": "Tuesday",
+        "2": "Wednesday",
+        "3": "Thursday",
+        "4": "Friday",
+        "5": "Saturday",
+        "6": "Sunday"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "empty_at": {
+        "name": "Battery empty at"
+      },
+      "next": {
+        "name": "Next empty battery"
+      },
+      "shopping": {
+        "name": "Batteries to buy"
+      },
+      "without_forecast": {
+        "name": "Without forecast"
+      }
+    },
+    "todo": {
+      "shopping": {
+        "name": "Batteries"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "The battery butler is not set up."
+    },
+    "not_tracked": {
+      "message": "This device has no tracked battery entity."
+    }
+  },
+  "services": {
+    "battery_replaced": {
+      "name": "Battery replaced",
+      "description": "Records a battery change. Changes of devices that report a level are also found in the statistics; this is needed for devices that only report \"battery low\", or to give the exact date.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The device whose battery was changed."
+        },
+        "entity_id": {
+          "name": "Battery entity",
+          "description": "Instead of the device: the battery entity (for entities without a device)."
+        },
+        "when": {
+          "name": "When",
+          "description": "Time of the change. Empty: now."
+        }
+      }
+    },
+    "send_shopping_list": {
+      "name": "Send shopping list",
+      "description": "Updates the to-do list and sends the push message now, as on the weekly schedule."
+    }
+  }
+}

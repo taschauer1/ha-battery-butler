@@ -1,0 +1,16 @@
+battery_replaced:
+  fields:
+    device_id:
+      selector:
+        device:
+    entity_id:
+      selector:
+        entity:
+          domain:
+            - sensor
+            - binary_sensor
+          device_class: battery
+    when:
+      selector:
+        datetime:
+send_shopping_list:
